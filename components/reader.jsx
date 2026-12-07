@@ -25,25 +25,52 @@ function formatQuestion(text) {
   return text.trim().replace(/[\s?!.,‘’"'“”]+/g, '').normalize();
 }
 
+const compareQuestions = ['원문 제목과 쉬운 글 제목은 어떻게 다른가요?', '원문에만 나오는 숫자나 이름이 있나요?', '쉬운 글에서 빠진 내용이 있나요?'];
+
+function OriginalArticle({ story }) {
+  const { source } = story;
+  return (
+    <div className="original-article">
+      <p className="original-press">{source.name} <span aria-hidden="true">·</span> <time dateTime={source.date}>{formatDate(source.date)}</time></p>
+      <h3>{source.headline}</h3>
+      {source.lede && <blockquote>{source.lede}</blockquote>}
+      <p>기자가 쓴 기사는 {source.name}에서 그대로 읽을 수 있어요. 새 창이 열려요.</p>
+      <a className="button primary" href={source.url} target="_blank" rel="noreferrer">{source.name}에서 원문 읽기 <ExternalLink size={18} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
+      <div className="original-compare">
+        <h4>원문을 읽고 쉬운 글과 견주어 봐요</h4>
+        <ul>{compareQuestions.map((question) => <li key={question}>{question}</li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
 function ReadArticle({ story, level, setLevel, headingRef, next }) {
+  const [original, setOriginal] = useState(false);
   return (
     <>
       <h2 ref={headingRef} tabIndex={-1}>내 눈높이로 읽어요</h2>
-      <p className="panel-intro">원문 기사를 어린이가 읽기 쉽게 다시 쓴 글이에요. 읽기 편한 단계를 골라요.</p>
+      <p className="panel-intro">원문 기사를 어린이가 읽기 쉽게 다시 쓴 글이에요. 읽기 편한 단계를 고르거나, 기자가 쓴 원문을 읽어요.</p>
       <div className="reading-levels" role="group" aria-label="읽기 단계">
         {levels.map(({ name, grade }, index) => (
-          <button key={name} type="button" aria-pressed={index === level} onClick={() => setLevel(index)}><strong>{name}</strong><span>{grade}</span></button>
+          <button key={name} type="button" aria-pressed={!original && index === level} onClick={() => { setLevel(index); setOriginal(false); }}><strong>{name}</strong><span>{grade}</span></button>
         ))}
+        <button type="button" className="level-original" aria-pressed={original} onClick={() => setOriginal(true)}><strong>원문</strong><span>기자가 쓴 기사</span></button>
       </div>
-      <div className={'article-text level-' + level} aria-live="polite">
-        {story.reading[level].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      <div aria-live="polite">
+        {original ? <OriginalArticle story={story} /> : (
+          <div className={'article-text level-' + level}>
+            {story.reading[level].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        )}
       </div>
-      <section className="reading-words" aria-labelledby="words-heading">
-        <h3 id="words-heading"><Lightbulb size={19} aria-hidden="true" /> 어려운 말 풀이</h3>
-        <dl>{story.vocabulary[level].map(({ term, meaning }) => (
-          <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>
-        ))}</dl>
-      </section>
+      {!original && (
+        <section className="reading-words" aria-labelledby="words-heading">
+          <h3 id="words-heading"><Lightbulb size={19} aria-hidden="true" /> 어려운 말 풀이</h3>
+          <dl>{story.vocabulary[level].map(({ term, meaning }) => (
+            <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>
+          ))}</dl>
+        </section>
+      )}
       {story.season && (
         <aside id="season-note" className="season-note" aria-labelledby="season-heading">
           <CookingPot size={24} aria-hidden="true" />
@@ -289,14 +316,14 @@ function FamilyTalk({ story }) {
     <section className="family-talk" aria-labelledby="family-talk-title">
       <span className="family-talk-icon"><MessagesSquare size={28} aria-hidden="true" /></span>
       <div className="family-talk-body">
-        <h2 id="family-talk-title">오늘 저녁, 가족과 이야기해 봐요</h2>
+        <h2 id="family-talk-title">오늘 저녁, 함께 사는 어른과 이야기해 봐요</h2>
         <p className="family-talk-question">{story.dinner}</p>
         <ul className="family-talk-turns">
           <li><strong>나</strong> 먼저 내 대답을 말해요.</li>
           <li><strong>어른</strong> 이어서 어른의 대답을 들어요.</li>
         </ul>
         <p className="family-talk-tip">정답은 없어요. 서로의 대답에서 새로 알게 된 점을 찾아봐요.</p>
-        <button type="button" className="talk-check" aria-pressed={talked} onClick={toggle}><Check size={18} aria-hidden="true" /> {talked ? '가족과 이야기했어요' : '이야기하고 나서 눌러요'}</button>
+        <button type="button" className="talk-check" aria-pressed={talked} onClick={toggle}><Check size={18} aria-hidden="true" /> {talked ? '어른과 이야기했어요' : '이야기하고 나서 눌러요'}</button>
         <details>
           <summary>더 이야기해 볼 질문</summary>
           <ol>{story.family.map((question) => <li key={question}>{question}</li>)}</ol>

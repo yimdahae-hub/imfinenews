@@ -12,7 +12,7 @@ export default function GuidePage() {
       <div className="guide-grid">
         <section className="content-panel">
           <h2>오늘 저녁, 질문 하나로 시작해요</h2>
-          <p>기사마다 ‘오늘 저녁, 가족과 이야기해 봐요’ 질문이 하나씩 있어요. 아이와 어른이 각자 답할 수 있는 질문이에요. 아이가 먼저 말하고, 어른도 자기 답을 들려주세요.</p>
+          <p>기사마다 ‘오늘 저녁, 함께 사는 어른과 이야기해 봐요’ 질문이 하나씩 있어요. 아이와 어른이 각자 답할 수 있는 질문이에요. 아이가 먼저 말하고, 어른도 자기 답을 들려주세요.</p>
           <p>어른이 정답을 알려 주기보다 함께 쓰고 함께 배울 때 아이는 미디어를 더 깊이 이해해요. 이 활동은 부모와 아이가 디지털 미디어를 함께 쓰며 배우는 ‘참여적 학습’ 연구를 참고했어요. <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/j.1468-2885.2011.01391.x" target="_blank" rel="noreferrer">Clark, 2011<span className="sr-only"> (새 탭)</span></a></p>
         </section>
         <section className="content-panel">

@@ -7,7 +7,7 @@ const routine = [
   { icon: BookOpen, title: '읽어요', text: '내 눈높이에 맞는 글로 읽어요.' },
   { icon: Search, title: '살펴봐요', text: '누가 전한 소식인지 찾아봐요.' },
   { icon: PencilLine, title: '생각해요', text: '내 생각을 먼저 적어요.' },
-  { icon: MessagesSquare, title: '이야기해요', text: '저녁에 가족과 나눠요.' },
+  { icon: MessagesSquare, title: '이야기해요', text: '저녁에 어른과 나눠요.' },
 ];
 
 export default function Home() {
