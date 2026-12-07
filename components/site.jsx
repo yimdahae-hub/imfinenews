@@ -5,7 +5,7 @@ import { HeartHandshake, Newspaper, Search } from 'lucide-react';
 
 const navigation = [
   { path: '/', name: '이번 주 뉴스', icon: Newspaper },
-  { path: '/today/', name: '좋은 소식 게시판', icon: HeartHandshake },
+  { path: '/today/', name: '좋은 소식', icon: HeartHandshake },
   { path: '/lab/', name: '뉴스 돋보기', icon: Search },
 ];
 
@@ -35,12 +35,12 @@ export function SiteHeader() {
             const current = path === '/' ? pathname === '/' || pathname.startsWith('/news/') : pathname.startsWith(path.slice(0, -1));
             return (
               <a key={path} href={path} aria-current={current ? 'page' : undefined}>
-                <Icon size={17} aria-hidden="true" />{name}
+                <Icon size={20} aria-hidden="true" /><span>{name}</span>
               </a>
             );
           })}
         </nav>
-        <a className="guide-link" href="/guide/">보호자 안내</a>
+        <a className="guide-link" href="/guide/">보호자·교사 안내</a>
       </div>
     </header>
   );
@@ -50,7 +50,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
-        <div><Brand /><p>어린이와 함께 읽고 생각하는 주간 뉴스</p></div>
+        <div><Brand /><p>어린이가 읽고, 살피고, 생각하는 주간 뉴스</p></div>
         <div className="footer-right">
           <a href="/guide/">보호자·교사 안내</a>
           <p>디지털 리터러시 수업 프로젝트</p>

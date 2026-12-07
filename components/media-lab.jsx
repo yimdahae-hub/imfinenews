@@ -24,8 +24,8 @@ const oldStickerKey = 'goodnews:news-missions:v1';
 const celebrationKey = 'goodnews:news-tree-unlock-shown:v1';
 const missions = [
   { id: 'headlines', title: '코끼리가 정말 새끼 사자를 구했을까?', description: '사람들이 공유한 사진을 보고, 처음 올린 사람과 원래 사진을 찾아봐요.', icon: Newspaper, sticker: '진짜 사진 찾기', component: SharedPostMission },
-  { id: 'images', title: '비단벌레는 진짜 어떻게 생겼을까?', description: '비단벌레를 담은 두 이미지를 보고, 실제 곤충을 찍은 사진을 골라요.', icon: ImageIcon, sticker: '사진과 AI 그림', component: ImageMission },
-  { id: 'ai', title: 'AI가 뉴스를 제대로 읽었을까?', description: 'AI 요약에 나온 숫자와 장소가 기사와 보도자료에도 나오는지 찾아봐요.', icon: ScanSearch, sticker: 'AI 요약 확인', component: AiEvidenceMission },
+  { id: 'images', title: '진짜 비단벌레는 어떻게 생겼을까?', description: '비단벌레 이미지 두 장 가운데 실제 곤충을 찍은 사진을 골라요.', icon: ImageIcon, sticker: '사진과 AI 그림', component: ImageMission },
+  { id: 'ai', title: 'AI가 뉴스를 제대로 읽었을까?', description: 'AI 요약에 나온 숫자와 장소가 기사와 발표 자료에도 나오는지 찾아봐요.', icon: ScanSearch, sticker: 'AI 요약 확인', component: AiEvidenceMission },
 ];
 const missionExamples = {
   headlines: [
@@ -76,9 +76,9 @@ function Findings({ progress, headingRef, example }) {
   const finished = missions.filter(({ id }) => progress[id]);
   return (
     <section className="discovery-findings" aria-labelledby="findings-title">
-      <h2 id="findings-title" ref={headingRef} tabIndex={-1}>{example ? '미션에서 찾은 단서 예시' : '내가 발견한 것'}</h2>
+      <h2 id="findings-title" ref={headingRef} tabIndex={-1}>{example ? '미션에서 찾은 단서 예시' : '내가 찾은 단서'}</h2>
       {finished.length === 0 ? (
-        <p className="findings-empty">미션을 마치면 내가 모은 단서가 여기에 보여요.</p>
+        <p className="findings-empty">미션을 마치면 내가 찾은 단서가 여기에 모여요.</p>
       ) : (
         <ul className="finding-list">
           {finished.map(({ id, sticker, icon: Icon }) => (
@@ -93,7 +93,7 @@ function Findings({ progress, headingRef, example }) {
                     </div>
                   ))}
                 </dl>
-              ) : <p>{sticker} 스티커가 있어요. 다시 해 보면 내가 발견한 것도 남길 수 있어요.</p>}
+              ) : <p>{sticker} 스티커를 받았어요. 미션을 다시 하면 찾은 단서도 남길 수 있어요.</p>}
             </li>
           ))}
         </ul>
@@ -165,7 +165,7 @@ export function NewsMissions() {
     if (Object.keys(next).length === missions.length) showCelebration();
     setProgress(next);
     saveLocal(progressKey, next);
-    setNotice(previous ? '내가 발견한 내용을 모았어요.' : current.sticker + ' 스티커를 받았어요!');
+    setNotice(previous ? '내가 찾은 단서를 새로 적어 뒀어요.' : current.sticker + ' 스티커를 받았어요!');
   }
 
   function goToFindings() {
@@ -185,8 +185,8 @@ export function NewsMissions() {
         <button className="icon-button celebration-close" type="button" onClick={() => celebration.current.close()} aria-label="축하 화면 닫기"><X size={19} aria-hidden="true" /></button>
         <span className="celebration-icon"><PartyPopper size={31} aria-hidden="true" /></span>
         <h2 id="celebration-title">스티커를 다 모았어요!</h2>
-        <p id="celebration-description">세 미션에서 찾은 단서를 한곳에 모았어요.</p>
-        <button type="button" className="button primary" onClick={goToFindings}>내가 발견한 것 보기</button>
+        <p id="celebration-description">미션 세 개를 모두 마쳤어요. 내가 찾은 단서를 볼까요?</p>
+        <button type="button" className="button primary" onClick={goToFindings}>내가 찾은 단서 보기</button>
       </dialog>
       {current ? (
         <section className="content-panel active-mission" ref={missionPanel}>
@@ -196,7 +196,7 @@ export function NewsMissions() {
           {notice && (
             <div className="mission-finish">
               <p role="status" className="sticker-notice"><Sticker size={20} aria-hidden="true" />{notice}</p>
-              <button type="button" className="button primary" onClick={() => show(nextMission ?? null)}>{nextMission ? '다음 미션 해 보기' : '미션 목록으로'}</button>
+              <button type="button" className="button primary" onClick={() => show(nextMission ?? null)}>{nextMission ? '다음 미션 하러 가기' : '미션 목록으로'}</button>
             </div>
           )}
         </section>
@@ -220,14 +220,14 @@ export function NewsMissions() {
           </section>
           <div className="mission-example-switch">
             <button className="button secondary" type="button" aria-pressed={example} onClick={() => setExample(!example)}>
-              <BookOpen size={17} aria-hidden="true" /> {example ? '내 스티커로 돌아가기' : '미션 결과 예시 보기'}
+              <BookOpen size={17} aria-hidden="true" /> {example ? '내 스티커 보기' : '다 마친 모습 미리 보기'}
             </button>
-            {example && <p>미션 세 개를 마쳤을 때의 예시예요. 아래에서 직접 해 볼 수 있어요.</p>}
+            {example && <p>미션 세 개를 모두 마치면 이렇게 보여요. 위에서 미션을 골라 직접 해 봐요.</p>}
           </div>
           <div className="discovery-grid">
             <section className="sticker-box" aria-labelledby="sticker-heading">
               <h2 id="sticker-heading">{example ? '예시 스티커' : '내 스티커'} <span>{example ? missions.length : count} / {missions.length}</span></h2>
-              {!example && <p>미션 하나를 마치면 스티커 한 장을 받아요.</p>}
+              {!example && <p>미션 하나를 마칠 때마다 스티커를 한 장 받아요.</p>}
               <ul>
                 {missions.map(({ id, sticker, icon: Icon }) => (
                   <li key={id} className={visibleProgress[id] ? 'sticker-earned' : ''}>
@@ -302,7 +302,7 @@ function AiEvidenceMission({ onFinish }) {
         {step === 0 ? (
           <>
             <h2 ref={heading} tabIndex={-1}>뉴스1의 AI 요약을 읽어요</h2>
-            <p className="panel-intro">뉴스1이 기사에 붙인 AI 요약이에요. 542종은 어디에서 확인한 걸까요?</p>
+            <p className="panel-intro">뉴스1이 기사에 붙인 AI 요약이에요. 542종은 어디에서 확인한 숫자일까요?</p>
             <div className="evidence-card real-ai-summary">
               <h3>뉴스1 기사 화면의 AI 요약 중 일부</h3>
               <ul><li>호남권생물자원관, 거문도서 국내 미기록종 발견</li><li>탐사서 멸종위기 15종 등 총 542종 확인</li></ul>
@@ -331,7 +331,7 @@ function AiEvidenceMission({ onFinish }) {
         ) : (
           <>
             <h2 ref={heading} tabIndex={-1}>어떤 말이 자료와 같을까요?</h2>
-            <p className="panel-intro">두 자료를 읽고 아래 연습 문장 세 개를 하나씩 확인해요.</p>
+            <p className="panel-intro">두 자료를 읽고, 아래 문장 세 개가 자료와 같은지 하나씩 골라요.</p>
             <div className="real-source-grid">
               <div className="evidence-card">
                 <h3>처음 발표한 곳</h3>
@@ -344,7 +344,7 @@ function AiEvidenceMission({ onFinish }) {
                 <a href={otherReport} target="_blank" rel="noreferrer">연합뉴스 기사 보기<span className="sr-only"> (새 탭)</span></a>
               </div>
             </div>
-            <p className="mode-description">연합뉴스도 생물자원관의 발표를 전했어요. 읽는 곳이 달라도 처음에 알려 준 곳은 같을 수 있어요.</p>
+            <p className="mode-description">연합뉴스도 생물자원관의 발표를 전했어요. 기사를 실은 곳이 달라도 처음 알린 곳은 같을 수 있어요.</p>
             <div className="claim-list">
               {claims.map((claim, index) => (
                 <fieldset key={claim.text} className="claim">
@@ -362,7 +362,7 @@ function AiEvidenceMission({ onFinish }) {
               ))}
             </div>
             <div className="mission-form evidence-reason">
-              <label htmlFor="evidence-reason">어떤 말이나 숫자를 보고 골랐나요? <span>(선택)</span></label>
+              <label htmlFor="evidence-reason">어떤 말이나 숫자를 보고 골랐나요? <span>(안 써도 돼요)</span></label>
               <input id="evidence-reason" maxLength={100} value={reason} onChange={(event) => { setReason(event.target.value); setChecked(false); }} />
             </div>
             <button className="button primary" type="button" disabled={marks.includes(null) || checked} onClick={checkAnswers}><Check size={18} aria-hidden="true" /> 확인하기 · {marks.filter((mark) => mark !== null).length}/{claims.length}</button>

@@ -1,5 +1,6 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
+import './activities.css';
 import { SiteFooter, SiteHeader } from '../components/site';
 
 export const metadata = {

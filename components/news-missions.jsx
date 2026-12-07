@@ -13,11 +13,11 @@ const authorExplanation = 'https://latestsightings.com/single-post/how-to-make-y
 const investigationChoices = [
   {
     title: '처음 올린 사람과 원래 사진을 찾아봐요',
-    note: '처음 올린 사람의 설명과 편집되기 전 사진을 보면, 어떤 목적으로 만든 사진인지 알아볼 수 있어요.',
+    note: '처음 올린 사람의 설명과 고치기 전 사진을 보면, 왜 만든 사진인지 알 수 있어요.',
   },
   {
     title: '얼마나 많이 공유됐는지 살펴봐요',
-    note: '공유 수는 얼마나 많이 퍼졌는지 알려 줘요. 실제로 일어난 일인지 알려면 원래 사진과 올린 사람의 설명도 살펴봐요.',
+    note: '공유 수는 얼마나 널리 퍼졌는지만 알려 줘요. 실제로 일어난 일인지 알려면 원래 사진과 올린 사람의 설명을 살펴봐야 해요.',
   },
 ];
 
@@ -59,7 +59,7 @@ export function SharedPostMission({ onFinish }) {
           <div className="mission-result" tabIndex={-1}>
             <Lightbulb size={22} aria-hidden="true" />
             <div>
-              <strong>이 사진은 만우절에 여러 사진을 합쳐 만든 거였어요.</strong>
+              <strong>이 사진은 만우절에 여러 사진을 합쳐 만든 것이었어요.</strong>
               <p>{investigationChoices[choice].note}</p>
               <p>처음 올린 곳은 다음 날 장난이었다고 밝혔어요. AFP는 사진으로 검색해 따로 찍힌 코끼리와 사자 사진도 찾았어요.</p>
               <div className="shared-post-links">
@@ -89,7 +89,7 @@ export function ImageMission({ onFinish }) {
 
   return (
     <>
-      <p className="panel-intro">한 장은 실제 곤충을 찍었고, 한 장은 AI로 만들었어요. 진짜 사진이라고 생각하는 쪽을 눌러 봐요.</p>
+      <p className="panel-intro">한 장은 실제 곤충을 찍은 사진이고, 한 장은 AI로 만든 이미지예요. 진짜 사진이라고 생각하는 쪽을 눌러요.</p>
       <div className="mission-materials" role="group" aria-label="비단벌레 이미지 고르기">
         {imageChoices.map((option) => (
           <button className="mission-picture-choice" key={option.id} type="button" aria-pressed={choice?.id === option.id} aria-disabled={checked} onClick={() => { if (!checked) setChoice(option); }}>
@@ -107,7 +107,7 @@ export function ImageMission({ onFinish }) {
             <Lightbulb size={22} aria-hidden="true" />
             <div>
               <strong>오른쪽은 실제 비단벌레를 찍은 사진이에요.</strong>
-              <p>사진처럼 보여도 겉모습만으로는 알기 어려워요. 원본을 열면 누가 찍었고 어떤 곤충인지 확인할 수 있어요.</p>
+              <p>겉모습만 봐서는 진짜 사진인지 알기 어려워요. 원본을 열면 누가 찍었고 어떤 곤충인지 확인할 수 있어요.</p>
               <p>오른쪽 사진은 비단벌레과의 한 종을 찍은 예시예요. 거문도에서 발견한 곤충은 관련 기사에서 볼 수 있어요.</p>
               <div className="shared-post-links">
                 <a href={beetlePhotoSource} target="_blank" rel="noreferrer">사진 원본 · 촬영 Σ64<span className="sr-only"> (새 탭)</span></a>

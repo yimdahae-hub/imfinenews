@@ -32,11 +32,11 @@ function GoodNewsTree({ posts, week, count, contributors, activeId, onSelect, ex
     <section className="good-news-tree" aria-labelledby="board-tree-heading">
       <div className="board-tree-header">
         <div>
-          <h2 id="board-tree-heading">{example ? '예시 좋은 소식 나무' : '이번 주 좋은 소식 나무'}</h2>
+          <h2 id="board-tree-heading">{example ? '좋은 소식 나무 예시' : '이번 주 좋은 소식 나무'}</h2>
           {week && <p className="board-tree-week">{shortDate.format(week.start)} ~ {shortDate.format(week.end - 1)}</p>}
-          <p>{count ? '함께 모은 나뭇잎을 눌러 소식을 읽어 보세요.' : '새로운 소식을 올려 씨앗을 나무로 키워 주세요.'}</p>
+          <p>{count ? '나뭇잎을 누르면 소식을 읽을 수 있어요.' : '첫 소식을 올려 씨앗을 나무로 키워 봐요.'}</p>
         </div>
-        {(week || example) && <span aria-live="polite" className="board-tree-count">{example ? '예시 소식' : stage.name} · {count}편</span>}
+        {(week || example) && <span aria-live="polite" className="board-tree-count">{example ? '예시' : stage.name} · {count}편</span>}
       </div>
       <div className={'board-tree-picture board-tree-' + stage.className}>
         <div className="board-tree-art" aria-hidden="true">
@@ -60,7 +60,7 @@ function GoodNewsTree({ posts, week, count, contributors, activeId, onSelect, ex
           );
         })}
       </div>
-      <p className="board-tree-limit">{example ? '친구에게 들려주듯 쓴 글쓰기 예시예요. 실제 게시글은 이번 주 나무에서 볼 수 있어요.' : '소식을 전하는 친구가 늘수록 나무가 자라요. 매주 월요일에 새 씨앗을 심어요.'}</p>
+      <p className="board-tree-limit">{example ? '친구에게 들려주듯 쓴 예시 글이에요. 친구들이 올린 글은 이번 주 나무에서 볼 수 있어요.' : '소식을 전하는 친구가 늘수록 나무가 자라요. 매주 월요일에 새 씨앗을 심어요.'}</p>
       {count > stage.slots.length && <p className="board-tree-limit">나무에 모든 잎이 보이지 않아도 아래에서 소식을 읽을 수 있어요.</p>}
       <div aria-live="polite">
         {selected && (
@@ -248,22 +248,22 @@ export function GoodNewsBoard() {
       <section className="content-panel board-write">
         <h2><PencilLine size={24} aria-hidden="true" /> 내 소식 올리기</h2>
         <form className="write-form" onSubmit={post}>
-          <label htmlFor="good-news">오늘 친구한테 들려주고 싶은 일이 있었나요?</label>
+          <label htmlFor="good-news">친구에게 들려주고 싶은 좋은 일이 있었나요?</label>
           <textarea id="good-news" rows={5} maxLength={280} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="오늘 친구가 내 그림 보고 웃었어요. 나도 따라 웃었어요." aria-describedby="board-writing-tip" />
-          <p id="board-writing-tip" className="field-note">한 줄만 써도 좋아요. 평소 말하듯 편하게 써 보세요.</p>
+          <p id="board-writing-tip" className="field-note">한 줄만 써도 좋아요. 평소 말하듯 편하게 써요.</p>
           <details className="board-title">
-            <summary>한 줄 제목 붙이기 (선택)</summary>
+            <summary>제목도 붙일래요 (안 써도 돼요)</summary>
             <label className="sr-only" htmlFor="good-news-title">좋은 소식 제목</label>
             <input id="good-news-title" maxLength={80} value={title} onChange={(event) => setTitle(event.target.value)} placeholder="예를 들면 ‘장갑 찾았다!’" />
           </details>
-          <p className="field-note"><Globe size={16} aria-hidden="true" /> 누구나 이 글을 볼 수 있어요. 이름, 학교 이름, 연락처는 빼고 써 주세요.</p>
-          <button type="submit" className="button primary" disabled={!board || busy || !message.trim()}>{busy ? '잠시만 기다려 주세요' : '좋은 소식 올리기'}</button>
+          <p className="field-note"><Globe size={16} aria-hidden="true" /> 이 글은 누구나 볼 수 있어요. 이름, 학교 이름, 연락처는 빼고 써요.</p>
+          <button type="submit" className="button primary" disabled={!board || busy || !message.trim()}>{busy ? '올리는 중이에요' : '좋은 소식 올리기'}</button>
         </form>
         <div className="board-status"><span role="status">{status}</span>{removed && <button className="text-button" type="button" disabled={busy} onClick={() => changePost(removed, 'PATCH')}>되돌리기</button>}</div>
         {legacy.length > 0 && (
           <details className="board-title board-private-notes">
-            <summary>이 브라우저에 저장해 둔 글</summary>
-            <p>전에 저장한 글은 여기서 나만 볼 수 있어요.</p>
+            <summary>전에 이 브라우저에 저장한 글</summary>
+            <p>이 글은 나만 볼 수 있어요.</p>
             <ul>{legacy.map((item) => <li key={item.id}>{item.title && <strong>{item.title} </strong>}{item.message}</li>)}</ul>
           </details>
         )}
@@ -283,7 +283,7 @@ export function GoodNewsBoard() {
           example={example}
         />
         <section className="content-panel board-posts" aria-labelledby="posts-heading">
-          <h2 id="posts-heading">{example ? '예시로 보는 좋은 소식' : '모아 보는 좋은 소식'}</h2>
+          <h2 id="posts-heading">{example ? '예시로 보는 좋은 소식' : '이번 주에 모인 좋은 소식'}</h2>
           {!example && readError && <p className="board-status" role="status">{readError} <button className="text-button" type="button" onClick={refresh}>다시 불러오기</button></p>}
           {posts.length ? (
             <ul className="post-list">
@@ -301,7 +301,7 @@ export function GoodNewsBoard() {
           ) : !readError && (
             <div className="board-empty">
               <Heart size={32} strokeWidth={1.5} aria-hidden="true" />
-              <p>{board ? '이번 주의 첫 소식을 기다리고 있어요.' : '이번 주 소식을 불러오는 중이에요.'}</p>
+              <p>{board ? '아직 소식이 없어요. 첫 소식을 올려 볼까요?' : '이번 주 소식을 불러오는 중이에요.'}</p>
             </div>
           )}
           {!example && board?.olderNext && <button className="text-button board-more" type="button" disabled={readingMore} onClick={loadMore}>소식 더 읽기</button>}

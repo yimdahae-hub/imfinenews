@@ -10,7 +10,7 @@ export default function TodayPage() {
         <span className="banner-icon"><Heart size={34} aria-hidden="true" /></span>
         <div>
           <h1>좋은 소식 게시판</h1>
-          <p>우리 집, 학교, 동네에서 만난 좋은 소식을 전하고, 함께 나무를 키워요.</p>
+          <p>집, 학교, 동네에서 만난 좋은 일을 전해요. 소식이 모이면 나무가 자라요.</p>
         </div>
       </div>
       <GoodNewsBoard />

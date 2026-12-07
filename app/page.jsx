@@ -1,7 +1,14 @@
 import Image from 'next/image';
-import { BookOpen, CalendarDays, Heart, Search, Snowflake, Sparkles } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronRight, Heart, MessagesSquare, PencilLine, Search, Snowflake } from 'lucide-react';
 import { StoryGrid } from '../components/story-grid';
 import { issue, stories } from '../lib/news';
+
+const routine = [
+  { icon: BookOpen, title: '읽어요', text: '내 눈높이에 맞는 글로 읽어요.' },
+  { icon: Search, title: '살펴봐요', text: '누가 전한 소식인지 찾아봐요.' },
+  { icon: PencilLine, title: '생각해요', text: '내 생각을 먼저 적어요.' },
+  { icon: MessagesSquare, title: '이야기해요', text: '저녁에 가족과 나눠요.' },
+];
 
 export default function Home() {
   const featured = stories[0];
@@ -10,21 +17,31 @@ export default function Home() {
     <div className="shell home">
       <section className="hero">
         <div className="hero-copy">
-          <p className="issue-label"><CalendarDays size={16} aria-hidden="true" /> {issue.year}.{issue.start} – {issue.end} 주간호</p>
-          <h1><span>이번 주 뉴스,</span> <em>같이 읽어요</em></h1>
-          <p className="hero-description"><span>마음이 가는 이야기부터 읽어 볼래?</span> <span>읽고 나면 네 생각도 들려줘.</span></p>
-          <a href="#weekly" className="button primary"><BookOpen size={18} aria-hidden="true" />한 편 골라 보기</a>
-          <Sparkles className="hero-sparkles" size={43} strokeWidth={1.35} aria-hidden="true" />
+          <p className="issue-label"><CalendarDays size={17} aria-hidden="true" /> {issue.year}.{issue.start} ~ {issue.end} 주간호</p>
+          <h1>이번 주 뉴스, <em>같이 읽어요</em></h1>
+          <p className="hero-description">마음이 가는 이야기부터 골라 읽어요. 다 읽으면 내 생각도 남겨 봐요.</p>
+          <a href="#weekly" className="button primary large"><BookOpen size={20} aria-hidden="true" />읽을 기사 고르기</a>
         </div>
         <a href={'/news/' + featured.slug + '/'} className="hero-image" aria-label={featured.title + ' 기사 읽기'}>
           <Image src="/images/island.webp" alt={featured.imageAlt} fill priority sizes="(max-width: 720px) 100vw, 630px" />
-          <span className="hero-caption"><span /> 거문도 생물 탐사 · AI로 만든 삽화</span>
+          <span className="hero-caption">거문도 생물 탐사 · AI로 만든 삽화</span>
         </a>
       </section>
 
+      <ol className="routine" aria-label="뉴스를 읽는 순서">
+        {routine.map(({ icon: Icon, title, text }, index) => (
+          <li key={title}>
+            <span className="routine-icon"><Icon size={22} aria-hidden="true" /></span>
+            <div><strong>{index + 1}. {title}</strong><span>{text}</span></div>
+          </li>
+        ))}
+      </ol>
+
+      <StoryGrid />
+
       {term && (
         <section className="weekly-term" aria-labelledby="weekly-term-title">
-          <span className="weekly-term-icon"><Snowflake size={25} aria-hidden="true" /></span>
+          <span className="weekly-term-icon"><Snowflake size={26} aria-hidden="true" /></span>
           <div className="weekly-term-copy">
             <span>이번 주 절기</span>
             <h2 id="weekly-term-title">{term.title}</h2>
@@ -37,19 +54,21 @@ export default function Home() {
           </div>
         </section>
       )}
-      <StoryGrid />
 
-      <section className="more-activities" aria-label="뉴스를 읽고 더 해 볼 활동">
-        <a href="/today/" className="activity-link board-link">
-          <span className="activity-icon"><Heart size={25} aria-hidden="true" /></span>
-          <div><h2>오늘 나의 좋은 소식</h2><p>좋은 소식 한 편이 나무의 잎 한 장이 돼요.</p></div>
-          <span className="activity-action">게시판 열기</span>
-        </a>
-        <a href="/lab/" className="activity-link lab-link">
-          <span className="activity-icon"><Search size={25} aria-hidden="true" /></span>
-          <div><h2>뉴스 돋보기</h2><p>사진 속 이야기가 사실인지 알아보고, AI 요약의 근거도 찾아봐요.</p></div>
-          <span className="activity-action">미션 열기</span>
-        </a>
+      <section className="more-activities" aria-labelledby="more-title">
+        <h2 id="more-title">뉴스를 읽고 더 해 봐요</h2>
+        <div className="activity-grid">
+          <a href="/today/" className="activity-link board-link">
+            <span className="activity-icon"><Heart size={28} aria-hidden="true" /></span>
+            <div><h3>좋은 소식 게시판</h3><p>내 주변의 좋은 소식을 올리면 나무에 잎이 한 장 달려요.</p></div>
+            <ChevronRight size={24} aria-hidden="true" />
+          </a>
+          <a href="/lab/" className="activity-link lab-link">
+            <span className="activity-icon"><Search size={28} aria-hidden="true" /></span>
+            <div><h3>뉴스 돋보기</h3><p>퍼진 사진이 진짜인지, AI 요약이 맞는지 미션으로 확인해요.</p></div>
+            <ChevronRight size={24} aria-hidden="true" />
+          </a>
+        </div>
       </section>
     </div>
   );

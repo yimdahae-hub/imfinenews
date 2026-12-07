@@ -2,14 +2,16 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ChevronRight, CookingPot } from 'lucide-react';
+import { ChevronRight, CookingPot, HandHeart, Leaf, Microscope } from 'lucide-react';
 import { categories, formatDate, getCategory, stories } from '../lib/news';
 
 const filters = [{ id: 'all', name: '전체' }, ...categories];
 const seasonalStory = stories.find((story) => story.season);
+const categoryIcons = { nature: Leaf, people: HandHeart, science: Microscope };
 
 export function CategoryBadge({ category }) {
-  return <span className={'category category-' + category}>{getCategory(category).name}</span>;
+  const Icon = categoryIcons[category];
+  return <span className={'category category-' + category}>{Icon && <Icon size={15} aria-hidden="true" />}{getCategory(category).name}</span>;
 }
 
 export function StoryGrid() {
@@ -20,8 +22,8 @@ export function StoryGrid() {
     <section className="weekly" id="weekly" aria-labelledby="weekly-title">
       <div className="weekly-heading">
         <div>
-          <h2 id="weekly-title">어떤 소식이 궁금해요?</h2>
-          <p aria-live="polite">{visibleStories.length}개의 이야기</p>
+          <h2 id="weekly-title">어떤 소식부터 읽을까요?</h2>
+          <p aria-live="polite">이야기 {visibleStories.length}편</p>
         </div>
         <div className="filter-list" role="group" aria-label="뉴스 주제">
           {filters.map(({ id, name }) => (
@@ -40,7 +42,7 @@ export function StoryGrid() {
                 <div className="story-meta"><CategoryBadge category={story.category} /><span>{story.source.name}</span><time dateTime={story.source.date}>{formatDate(story.source.date)}</time></div>
                 <h3>{story.title}</h3>
                 <p>{story.summary}</p>
-                <span className="story-read">기사 읽기 <ChevronRight size={15} aria-hidden="true" /></span>
+                <span className="story-read">읽으러 가기 <ChevronRight size={17} aria-hidden="true" /></span>
               </div>
             </a>
           </article>
@@ -52,7 +54,7 @@ export function StoryGrid() {
               <span className="season-label">제철 이야기</span>
               <h3 id="season-title">{seasonalStory.season.title}</h3>
               <p>{seasonalStory.season.teaser}</p>
-              <span className="story-read">김장 나눔 기사 읽기 <ChevronRight size={15} aria-hidden="true" /></span>
+              <span className="story-read">김장 나눔 기사 읽기 <ChevronRight size={17} aria-hidden="true" /></span>
             </a>
           </aside>
         )}
