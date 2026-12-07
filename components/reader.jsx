@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { BookOpen, Check, ChevronLeft, ChevronRight, CookingPot, ExternalLink, Heart, Lightbulb, LockKeyhole, MessageCircle, MessagesSquare, PencilLine, Search, Sparkles } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, ChevronRight, CookingPot, ExternalLink, Heart, Image as ImageIcon, Lightbulb, LockKeyhole, MessageCircle, MessagesSquare, PencilLine, Search, Sparkles } from 'lucide-react';
 import { CategoryBadge } from './story-grid';
 import { formatDate, levels } from '../lib/news';
 
@@ -18,6 +18,7 @@ const reflectionChoices = [
   { id: 'replaced', label: 'AI가 내 생각까지 대신했어요', note: '그럴 수 있어요. 생각 카드로 돌아가 내 말로 다시 써 보면 내 생각을 되찾을 수 있어요.' },
   { id: 'unsure', label: '아직 잘 모르겠어요', note: '아직 몰라도 괜찮아요. 아래 질문에 답하다 보면 알게 될 수도 있어요.' },
 ];
+const sourceQuestions = ['누가 전한 소식인가요?', '언제 나온 소식인가요?', '다른 곳에서도 같은 내용을 말하나요?'];
 const decidedExamples = ['무엇을 물어볼지 내가 골랐어요.', 'AI의 답을 믿을지 내가 정했어요.', '생각 카드에 쓸 말은 내가 정했어요.'];
 
 function formatQuestion(text) {
@@ -28,7 +29,7 @@ function ReadArticle({ story, level, setLevel, headingRef, next }) {
   return (
     <>
       <h2 ref={headingRef} tabIndex={-1}>내 눈높이로 읽어요</h2>
-      <p className="panel-intro">읽기 편한 단계를 골라요. 언제든 바꿀 수 있어요.</p>
+      <p className="panel-intro">원문 기사를 어린이가 읽기 쉽게 다시 쓴 글이에요. 읽기 편한 단계를 골라요.</p>
       <div className="reading-levels" role="group" aria-label="읽기 단계">
         {levels.map(({ name, grade }, index) => (
           <button key={name} type="button" aria-pressed={index === level} onClick={() => setLevel(index)}><strong>{name}</strong><span>{grade}</span></button>
@@ -71,11 +72,30 @@ function SourceCard({ source, label }) {
   );
 }
 
+function SourceChecklist() {
+  const [done, setDone] = useState([false, false, false]);
+  const all = done.every(Boolean);
+  return (
+    <section className="source-check" aria-labelledby="source-check-title">
+      <h3 id="source-check-title">소식을 볼 때마다 세 가지를 물어봐요</h3>
+      <p>위에서 답을 찾았으면 눌러서 표시해요.</p>
+      <div className="source-check-list">
+        {sourceQuestions.map((label, index) => (
+          <button key={label} type="button" aria-pressed={done[index]} onClick={() => setDone((previous) => previous.map((value, item) => item === index ? !value : value))}>
+            <Check size={18} aria-hidden="true" />{label}
+          </button>
+        ))}
+      </div>
+      <p className="source-check-result" role="status">{all ? '세 가지를 모두 살폈어요. 다른 소식을 볼 때도 똑같이 물어봐요.' : ''}</p>
+    </section>
+  );
+}
+
 function Sources({ story, headingRef, next }) {
   return (
     <>
       <h2 ref={headingRef} tabIndex={-1}>이 이야기는 어디서 나왔을까요?</h2>
-      <p className="panel-intro">누가 전했는지, 다른 곳에서는 뭐라고 하는지 살펴봐요.</p>
+      <p className="panel-intro">출처는 소식이 처음 나온 곳이에요. 누가 전했는지, 다른 곳에서는 뭐라고 하는지 살펴봐요.</p>
       <div className="source-grid">
         <SourceCard source={story.source} label="이 소식을 전한 곳" />
         <SourceCard source={story.another} label="함께 확인할 자료" />
@@ -84,6 +104,8 @@ function Sources({ story, headingRef, next }) {
       <ul className="fact-list">
         {story.facts.map((fact) => <li key={fact}><Check size={18} aria-hidden="true" />{fact}</li>)}
       </ul>
+      <SourceChecklist />
+      <p className="image-note"><ImageIcon size={18} aria-hidden="true" /> 기사 위의 그림은 사진이 아니라 AI로 만든 삽화예요. 실제 모습이 궁금하면 원문 기사를 열어 봐요.</p>
       <div className="step-actions">
         <button className="button primary" type="button" onClick={next}>다음: 내 생각 적기 <ChevronRight size={18} aria-hidden="true" /></button>
       </div>
@@ -103,9 +125,9 @@ function AiReflection({ slug, onReturnToThought }) {
     if (!value) return;
     try {
       localStorage.setItem('goodnews:ai-reflection:' + slug, JSON.stringify({ choice, decided: value }));
-      setSaved('적어 둔 내용을 이 브라우저에 저장했어요.');
+      setSaved('적어 둔 내용을 이 기기에 저장했어요.');
     } catch {
-      setSaved('이 브라우저의 저장 공간을 사용할 수 없어요.');
+      setSaved('이 기기에는 저장할 수 없어요. 종이에 적어 둬요.');
     }
   }
 
@@ -151,7 +173,7 @@ function AskPractice({ story, level, headingRef, thoughtSaved, onReturnToThought
   const helpChoices = [
     { label: '어려운 말을 풀어 주세요', mode: 'facts', text: meaning, kind: 'word' },
     { label: '기사에서 근거를 찾아 주세요', mode: 'facts', text: story.facts[story.factIndex], kind: 'fact' },
-    { label: '다른 쪽에서 생각해 볼 질문을 해 주세요', mode: 'reflect', text: story.perspective, kind: 'reflect' },
+    { label: '다른 사람의 입장에서 생각해 볼 질문을 해 주세요', mode: 'reflect', text: story.perspective, kind: 'reflect' },
   ];
 
   function show(next) {
@@ -230,7 +252,7 @@ function AskPractice({ story, level, headingRef, thoughtSaved, onReturnToThought
       <div aria-live="polite">
         {reply && (
           <div className="practice-reply">
-            <span><Sparkles size={16} aria-hidden="true" /> {reply.kind === 'word' ? '쉬운 말로 풀어 봐요' : reply.kind === 'reflect' ? '다른 쪽에서 생각해 볼 질문' : 'AI의 답 예시'}</span>
+            <span><Sparkles size={16} aria-hidden="true" /> {reply.kind === 'word' ? '쉬운 말로 풀어 봐요' : reply.kind === 'reflect' ? '다른 사람의 입장에서 생각해 볼 질문' : 'AI의 답 예시'}</span>
             <p className="asked-question">{reply.question}</p>
             <p>{reply.text}</p>
             {reply.kind === 'fact' && <a href={story.source.url} target="_blank" rel="noreferrer">근거 살피기 · {story.source.name} <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>}
@@ -324,9 +346,9 @@ export function Reader({ story }) {
     if (!value) return;
     try {
       localStorage.setItem(storageKey, value);
-      setThoughtSaved('생각 카드를 이 브라우저에 저장했어요.');
+      setThoughtSaved('생각 카드를 이 기기에 저장했어요.');
     } catch {
-      setThoughtSaved('이 브라우저의 저장 공간을 사용할 수 없어요.');
+      setThoughtSaved('이 기기에는 저장할 수 없어요. 그래도 이어서 할 수 있어요.');
     }
     setThought(value);
     setHasThought(true);
@@ -367,12 +389,12 @@ export function Reader({ story }) {
         {step === 2 && (
           <>
             <h2 ref={headingRef} tabIndex={-1}>나의 생각 카드</h2>
-            <p className="panel-intro">AI에게 묻기 전에, 지금 떠오른 내 생각을 한두 문장으로 적어요.</p>
+            <p className="panel-intro">앞에서 본 것은 확인된 사실이에요. 여기에는 내 생각을 써요. AI에게 묻기 전에 한두 문장으로 적어요.</p>
             <div className="thought-prompt"><Lightbulb size={22} aria-hidden="true" />{story.thought}</div>
             <form className="write-form" onSubmit={saveThought}>
               <label htmlFor="thought">내 생각</label>
               <textarea id="thought" value={thought} onChange={(event) => setThought(event.target.value)} maxLength={360} rows={4} placeholder="나는 이렇게 생각했어요…" />
-              <p className="field-note"><LockKeyhole size={16} aria-hidden="true" /> 이 글은 이 브라우저에만 저장돼요. 다른 사람은 볼 수 없어요.</p>
+              <p className="field-note"><LockKeyhole size={16} aria-hidden="true" /> 이 글은 지금 쓰는 기기에만 저장돼요. 다른 사람은 볼 수 없어요.</p>
               <button className="button primary" disabled={!thought.trim()}>생각 저장하고 AI에게 묻기 <ChevronRight size={18} aria-hidden="true" /></button>
             </form>
           </>

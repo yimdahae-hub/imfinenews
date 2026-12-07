@@ -11,7 +11,6 @@ const routine = [
 ];
 
 export default function Home() {
-  const featured = stories[0];
   const term = issue.solarTerm;
   return (
     <div className="shell home">
@@ -22,10 +21,14 @@ export default function Home() {
           <p className="hero-description">마음이 가는 이야기부터 골라 읽어요. 다 읽으면 내 생각도 남겨 봐요.</p>
           <a href="#weekly" className="button primary large"><BookOpen size={20} aria-hidden="true" />읽을 기사 고르기</a>
         </div>
-        <a href={'/news/' + featured.slug + '/'} className="hero-image" aria-label={featured.title + ' 기사 읽기'}>
-          <Image src="/images/island.webp" alt={featured.imageAlt} fill priority sizes="(max-width: 720px) 100vw, 630px" />
-          <span className="hero-caption">거문도 생물 탐사 · AI로 만든 삽화</span>
-        </a>
+        <div className="hero-collage">
+          {stories.map((story) => (
+            <a key={story.slug} href={'/news/' + story.slug + '/'} className={'collage-card collage-' + story.image} aria-label={story.title + ' 기사 읽기'}>
+              <Image src={'/images/' + story.image + '.webp'} alt={story.imageAlt} fill priority sizes="(max-width: 760px) 50vw, 280px" />
+            </a>
+          ))}
+          <span className="hero-caption">이번 주 기사 다섯 편 · AI로 만든 삽화</span>
+        </div>
       </section>
 
       <ol className="routine" aria-label="뉴스를 읽는 순서">

@@ -33,12 +33,12 @@ const missionExamples = {
     { label: '찾은 단서', text: '처음 올린 곳은 만우절 사진이라고 밝혔고, AFP는 코끼리와 사자가 따로 찍힌 원본 사진을 찾았어요.', url: 'https://factcheck.afp.com/no-elephant-was-not-photographed-carrying-lion-cub-its-trunk', source: 'AFP 팩트체크' },
   ],
   images: [
-    { label: '고른 자료', text: '두 이미지 중 오른쪽을 골랐어요.' },
+    { label: '고른 이미지', text: '두 이미지 중 오른쪽을 골랐어요.' },
     { label: '찾은 단서', text: '원본 사진의 기록에 곤충 이름과 촬영자 이름이 나와요.', url: 'https://commons.wikimedia.org/wiki/File:Chrysochroa_fulgidissima_01.jpg', source: '위키미디어의 사진 원본' },
   ],
   ai: [
     { label: '기사에서 확인한 말', text: '흑산도·사옥도·거문도에서 생물 542종을 확인했어요.', url: story.another.url, source: '국립호남권생물자원관 발표' },
-    { label: '범위를 살펴본 말', text: '비단벌레는 우리나라에서 처음 기록됐어요. 세계에서 처음 발견했다는 말은 자료와 맞지 않아요.' },
+    { label: '자료와 다른 말', text: '비단벌레는 우리나라에서 처음 기록됐어요. 세계에서 처음 발견했다는 말은 자료와 맞지 않아요.' },
   ],
 };
 
@@ -291,7 +291,7 @@ function AiEvidenceMission({ onFinish }) {
   return (
     <div className="lab-layout evidence-mission">
       <aside className="lab-outline">
-        <h2>AI 답변 살펴보기</h2>
+        <h2>AI 요약 살펴보기</h2>
         <ol>
           <li aria-current={step === 0 ? 'step' : undefined}><span>1</span> AI 요약 읽기</li>
           <li aria-current={step === 1 ? 'step' : undefined}><span>2</span> 기사와 비교하기</li>

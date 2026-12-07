@@ -262,7 +262,7 @@ export function GoodNewsBoard() {
         <div className="board-status"><span role="status">{status}</span>{removed && <button className="text-button" type="button" disabled={busy} onClick={() => changePost(removed, 'PATCH')}>되돌리기</button>}</div>
         {legacy.length > 0 && (
           <details className="board-title board-private-notes">
-            <summary>전에 이 브라우저에 저장한 글</summary>
+            <summary>전에 이 기기에 저장한 글</summary>
             <p>이 글은 나만 볼 수 있어요.</p>
             <ul>{legacy.map((item) => <li key={item.id}>{item.title && <strong>{item.title} </strong>}{item.message}</li>)}</ul>
           </details>

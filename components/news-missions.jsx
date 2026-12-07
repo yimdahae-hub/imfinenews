@@ -108,7 +108,7 @@ export function ImageMission({ onFinish }) {
             <div>
               <strong>오른쪽은 실제 비단벌레를 찍은 사진이에요.</strong>
               <p>겉모습만 봐서는 진짜 사진인지 알기 어려워요. 원본을 열면 누가 찍었고 어떤 곤충인지 확인할 수 있어요.</p>
-              <p>오른쪽 사진은 비단벌레과의 한 종을 찍은 예시예요. 거문도에서 발견한 곤충은 관련 기사에서 볼 수 있어요.</p>
+              <p>오른쪽 사진 속 곤충은 비단벌레의 한 종류예요. 거문도에서 찾은 곤충이 궁금하면 아래 기사를 열어 봐요.</p>
               <div className="shared-post-links">
                 <a href={beetlePhotoSource} target="_blank" rel="noreferrer">사진 원본 · 촬영 Σ64<span className="sr-only"> (새 탭)</span></a>
                 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">이용 조건 CC BY 3.0<span className="sr-only"> (새 탭)</span></a>
