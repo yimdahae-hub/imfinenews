@@ -2,12 +2,14 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Check, ExternalLink, Lightbulb } from 'lucide-react';
+import { Check, ExternalLink, Image as ImageIcon, Lightbulb } from 'lucide-react';
 import { stories } from '../lib/news';
 
 const island = stories.find((story) => story.slug === 'island-life');
 const afpCheck = 'https://factcheck.afp.com/no-elephant-was-not-photographed-carrying-lion-cub-its-trunk';
 const sharedPostCapture = `${afpCheck}#:~:text=Screenshot%20of%20misleading%20Facebook%20post`;
+// 퍼진 게시물 사진. public/images/ 에 파일을 넣고 경로를 적으면 미션 화면에 바로 보여요.
+const sharedPostImage = null; // 예: '/images/elephant-post.jpg'
 const authorExplanation = 'https://latestsightings.com/single-post/how-to-make-your-april-fools-joke-go-viral';
 
 const investigationChoices = [
@@ -42,11 +44,23 @@ export function SharedPostMission({ onFinish }) {
 
   return (
     <>
-      <div className="mission-fact shared-post">
-        <h3>사람들이 페이스북에서 공유한 사진</h3>
-        <p>코끼리가 지친 새끼 사자를 코로 들어 물가까지 데려갔다는 이야기가 사진과 함께 퍼졌어요.</p>
-        <a href={sharedPostCapture} target="_blank" rel="noreferrer">AFP가 보관한 게시물 화면 보기 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
-      </div>
+      <figure className="social-post">
+        <figcaption className="social-post-head">
+          <span className="social-avatar" aria-hidden="true" />
+          <span><strong>페이스북에서 공유된 게시물</strong><span>여러 사람이 퍼 나른 글</span></span>
+        </figcaption>
+        <p className="social-post-text">코끼리가 지친 새끼 사자를 코로 들어 물가까지 데려갔다는 이야기가 사진과 함께 퍼졌어요.</p>
+        {sharedPostImage ? (
+          <img className="social-post-photo" src={sharedPostImage} alt="코끼리가 코로 새끼 사자를 들어 옮기는 것처럼 보이는 사진" />
+        ) : (
+          <a className="social-post-photo social-post-placeholder" href={sharedPostCapture} target="_blank" rel="noreferrer">
+            <ImageIcon size={34} aria-hidden="true" />
+            <span>코끼리가 새끼 사자를 코로 들어 옮기는 사진</span>
+            <span className="social-post-open">AFP가 보관한 화면에서 사진 보기 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></span>
+          </a>
+        )}
+        <p className="social-post-meta">이 게시물만 봐서는 사진을 누가 찍었는지 알 수 없어요.</p>
+      </figure>
       <p className="mission-question">이 일이 정말 있었는지 알려면 무엇부터 찾아볼까요?</p>
       <div className="mission-options" role="group" aria-label="먼저 확인할 단서">
         {investigationChoices.map(({ title }, index) => (
