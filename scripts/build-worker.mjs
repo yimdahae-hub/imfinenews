@@ -1,5 +1,8 @@
 import { cp, mkdir } from 'node:fs/promises';
 
+// Vercel은 Next.js 빌드 결과를 바로 써서 워커 묶음이 필요 없어요.
+if (process.env.VERCEL) process.exit(0);
+
 const root = new URL('../', import.meta.url);
 await Promise.all([
   mkdir(new URL('dist/server/', root), { recursive: true }),

@@ -38,3 +38,15 @@ npm run preview
 ## 삽화
 
 기사 삽화는 내장 이미지 생성 도구로 제작해 `public/images/`에 WebP로 저장했습니다. 섬의 시민과학자, 함께 김장하는 손, 심해의 붉은 관해파리, 학교 정원에서 공기를 살피는 학생, 보랏빛 꽃에 앉은 종이벌을 각각 어린이 과학 잡지에 어울리는 과슈 풍으로 요청했습니다.
+
+## Vercel 배포
+
+GitHub 저장소를 Vercel에 연결하면 `main`에 올릴 때마다 자동으로 배포됩니다. Vercel에서 빌드하면 게시판 주소(`/api/good-news`)가 Next.js 서버 함수로 함께 만들어지고, 글은 Turso(SQLite 호환 데이터베이스)에 저장됩니다. 표는 처음 요청할 때 자동으로 만들어집니다.
+
+1. Vercel에서 **Add New → Project**로 이 저장소를 가져옵니다. 설정은 바꾸지 않아도 됩니다.
+2. 프로젝트의 **Storage**(또는 Marketplace)에서 Turso 데이터베이스를 만들어 연결합니다.
+3. 프로젝트 **Settings → Environment Variables**에 `TURSO_DATABASE_URL`과 `TURSO_AUTH_TOKEN`이 있는지 확인합니다. 이름이 다르면 같은 값으로 이 두 이름을 추가합니다.
+4. 다시 배포합니다.
+
+데이터베이스를 연결하지 않아도 기사 읽기와 뉴스 돋보기는 동작하고, 게시판만 ‘지금은 게시판에 연결할 수 없어요’라고 안내합니다. 기존 호스팅(Cloudflare D1)에 올라간 글은 Vercel로 옮겨지지 않습니다.
+
