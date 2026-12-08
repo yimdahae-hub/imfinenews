@@ -13,9 +13,9 @@ const promptOptions = [
   { title: '숫자와 출처를 넣어 묻기', text: '542종을 확인한 곳은 어디야? 처음 발표한 자료도 알려 줘.', note: '숫자와 출처를 구체적으로 물었어요. 답을 받으면 알려 준 자료를 열어 숫자와 장소를 직접 찾아봐요.' },
 ];
 const claims = [
-  { text: '세 섬에서 생물 542종을 확인했어요.', supported: true, reason: '처음 발표한 자료와 연합뉴스 기사에 모두 조사한 섬 세 곳과 542종이라는 숫자가 나와요.' },
-  { text: '비단벌레를 세계에서 처음 발견했어요.', supported: false, reason: '뉴스1 제목에는 ‘국내 첫 발견’이라고 나와요. 연합뉴스 기사에서는 일본과 베트남에도 산다고 설명해요.' },
-  { text: '비단벌레는 거문도에서 발견됐어요.', supported: true, reason: '발견한 곳은 거문도예요. 조사한 섬은 세 곳이므로 ‘조사한 곳’과 ‘발견한 곳’을 따로 살펴봐요.' },
+  { text: '세 섬에서 생물 542종을 확인했어요.', supported: true, reason: '기사에 흑산도·사옥도·거문도 세 섬에서 542종을 확인했다고 나와요. 처음 발표한 보도자료에도 같은 숫자가 있어요.' },
+  { text: '비단벌레를 세계에서 처음 발견했어요.', supported: false, reason: '기사에는 ‘다른 나라에서는 이미 알려진 곤충’이라고 나와요. 우리나라에서 처음 기록된 것이지, 세계에서 처음 발견한 게 아니에요.' },
+  { text: '비단벌레는 거문도에서 발견됐어요.', supported: true, reason: '기사에 거문도 덕촌리의 예덕나무에서 채집했다고 나와요. 조사한 섬은 세 곳이니 ‘조사한 곳’과 ‘발견한 곳’을 나눠서 살펴봐요.' },
 ];
 
 const progressKey = 'goodnews:news-stickers:v2';
@@ -274,28 +274,26 @@ function AiEvidenceMission({ onFinish }) {
 
   return (
     <div className="evidence-mission">
-      <p className="panel-intro">뉴스1은 기사 위에 AI가 쓴 요약을 붙여요. 이 요약이 맞는지 처음 발표한 자료, 다른 기사와 나란히 놓고 견주어 봐요.</p>
-      <div className="ai-compare">
+      <p className="panel-intro">뉴스1은 기사 위에 AI가 쓴 요약을 붙여요. 왼쪽 AI 요약과 오른쪽 기사를 나란히 읽고, 아래 문장이 기사에 나오는지 확인해요.</p>
+      <div className="ai-side-by-side">
         <div className="evidence-card ai-card">
           <span className="evidence-tag"><Sparkles size={15} aria-hidden="true" /> AI 요약</span>
           <h3>뉴스1 기사 화면의 AI 요약</h3>
           <ul><li>호남권생물자원관, 거문도서 국내 미기록종 발견</li><li>탐사서 멸종위기 15종 등 총 542종 확인</li></ul>
           <a href={aiSummarySource} target="_blank" rel="noreferrer">뉴스1 기사 보기 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
         </div>
-        <div className="evidence-card">
-          <span className="evidence-tag">처음 발표한 곳</span>
-          <h3>국립호남권생물자원관</h3>
-          <p>흑산도, 사옥도, 거문도에서 생물 542종을 확인했다고 밝혔어요.</p>
-          <a href={story.another.url} target="_blank" rel="noreferrer">보도자료 보기 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
-        </div>
-        <div className="evidence-card">
-          <span className="evidence-tag">다른 매체의 기사</span>
-          <h3>연합뉴스</h3>
-          <p>542종을 똑같이 전했어요. 비단벌레를 찾은 곳은 거문도이고, 일본과 베트남에도 산다고 설명해요.</p>
-          <a href={otherReport} target="_blank" rel="noreferrer">연합뉴스 기사 보기 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
-        </div>
+        <article className="evidence-article" aria-labelledby="evidence-article-title">
+          <span className="evidence-tag">기사</span>
+          <h3 id="evidence-article-title">{story.title}</h3>
+          <p className="evidence-article-meta">{story.source.name} 보도와 국립호남권생물자원관 발표를 바탕으로 쓴 글</p>
+          {story.reading[2].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p className="evidence-article-links">
+            <a href={story.another.url} target="_blank" rel="noreferrer">처음 발표한 보도자료 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
+            <a href={otherReport} target="_blank" rel="noreferrer">{story.source.name} 원문 <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (새 탭)</span></a>
+          </p>
+        </article>
       </div>
-      <h3 className="small-heading">세 자료를 보고, 아래 문장이 맞는지 골라요</h3>
+      <h3 className="small-heading">기사를 읽고, 아래 문장이 맞는지 골라요</h3>
       <div className="claim-list">
         {claims.map((claim, index) => (
           <fieldset key={claim.text} className="claim">
@@ -305,7 +303,7 @@ function AiEvidenceMission({ onFinish }) {
                 <button key={String(value)} type="button" aria-pressed={marks[index] === value} onClick={() => {
                   setMarks((previous) => previous.map((mark, item) => item === index ? value : mark));
                   setChecked(false);
-                }}>{value ? '자료에 나와요' : '자료와 달라요'}</button>
+                }}>{value ? '기사에 나와요' : '기사와 달라요'}</button>
               ))}
             </div>
             {checked && <p className={'claim-feedback ' + (marks[index] === claim.supported ? 'is-right' : 'is-wrong')}>{marks[index] === claim.supported ? <Check size={17} aria-hidden="true" /> : <CircleHelp size={17} aria-hidden="true" />}{claim.reason}</p>}

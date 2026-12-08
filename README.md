@@ -33,7 +33,7 @@ npm run preview
 ## 수업 자료와 실제 사례
 
 - 13주차 COR 학습자료를 참고해 처음 알린 곳, 증거, 다른 출처를 찾아봅니다. [뉴스1의 기사 및 AI 요약](https://www.news1.kr/society/general-society/6366240), [국립호남권생물자원관 발표](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790873), [연합뉴스 기사](https://www.yna.co.kr/amp/view/AKR20261125159400530)를 연결했습니다.
-- 13주차 온라인 미디어리터러시 교육자료를 참고해 답을 고른 뒤 이유와 다음 확인 방법을 보여 줍니다. 퍼진 게시물 미션은 [AFP의 팩트체크와 게시물 캡처](https://factcheck.afp.com/no-elephant-was-not-photographed-carrying-lion-cub-its-trunk), [처음 게시한 곳의 설명](https://latestsightings.com/single-post/how-to-make-your-april-fools-joke-go-viral)을 연결합니다.
+- 13주차 온라인 미디어리터러시 교육자료를 참고해 답을 고른 뒤 이유와 다음 확인 방법을 보여 줍니다. 퍼진 게시물 미션은 AFP 팩트체크 화면에서 사진 부분만 잘라 처음에 보여 주고(`public/images/elephant-post.jpg`), 결과를 확인한 뒤 FALSE 표시가 있는 전체 화면(`public/images/elephant-afp-check.jpg`)을 보여 줍니다. [AFP의 팩트체크와 게시물 캡처](https://factcheck.afp.com/no-elephant-was-not-photographed-carrying-lion-cub-its-trunk), [처음 게시한 곳의 설명](https://latestsightings.com/single-post/how-to-make-your-april-fools-joke-go-viral)을 연결합니다.
 
 ## 삽화
 

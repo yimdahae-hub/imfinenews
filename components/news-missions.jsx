@@ -9,7 +9,8 @@ const island = stories.find((story) => story.slug === 'island-life');
 const afpCheck = 'https://factcheck.afp.com/no-elephant-was-not-photographed-carrying-lion-cub-its-trunk';
 const sharedPostCapture = `${afpCheck}#:~:text=Screenshot%20of%20misleading%20Facebook%20post`;
 // 퍼진 게시물 사진. public/images/ 에 파일을 넣고 경로를 적으면 미션 화면에 바로 보여요.
-const sharedPostImage = null; // 예: '/images/elephant-post.jpg'
+const sharedPostImage = '/images/elephant-post.jpg';
+const factCheckImage = '/images/elephant-afp-check.jpg';
 const authorExplanation = 'https://latestsightings.com/single-post/how-to-make-your-april-fools-joke-go-viral';
 
 const investigationChoices = [
@@ -74,6 +75,10 @@ export function SharedPostMission({ onFinish }) {
             <Lightbulb size={22} aria-hidden="true" />
             <div>
               <strong>이 사진은 만우절에 여러 사진을 합쳐 만든 것이었어요.</strong>
+              <figure className="fact-check-figure">
+                <img src={factCheckImage} alt="코끼리가 코로 새끼 사자를 든 사진 옆에 AFP가 FALSE라고 표시한 팩트체크 화면" />
+                <figcaption>AFP 팩트체크 화면이에요. FALSE는 ‘거짓’이라는 뜻이에요.</figcaption>
+              </figure>
               <p>{investigationChoices[choice].note}</p>
               <p>처음 올린 곳은 다음 날 장난이었다고 밝혔어요. AFP는 사진으로 검색해 따로 찍힌 코끼리와 사자 사진도 찾았어요.</p>
               <div className="shared-post-links">
